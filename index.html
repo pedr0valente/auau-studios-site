@@ -391,7 +391,7 @@
     prev=new Set(vm.keys());
 
     const vis=[];els.forEach((el,i)=>{const s=vm.get(i);if(s!==undefined)vis.push({el,slot:s})});vis.sort((a,b)=>a.slot-b.slot);
-    let active=null,timer=null;const cs=vis.length>>1;
+    let active=null,timer=null;const cs=(vis.length-1)/2;
     const hover=h=>{const mm=mult(root.clientWidth),hh=hMult(root.clientWidth,fan.clientHeight);
       vis.forEach(({el,slot})=>{const b=slotCfg(slotCount,slot);let x=b.x*mm,y=b.y*hh,r=b.rot,sc=b.scale,dl=0;
         if(h!==null){const dist=Math.abs(slot-h);dl=dist*.02;
