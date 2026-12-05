@@ -88,7 +88,16 @@
   .cf-card{position:absolute;display:block;width:min(20rem,36.84vh);height:min(35rem,64.47vh);margin:0;padding:0;overflow:clip;border:1px solid var(--cf-card-border);
     border-radius:min(2.4rem,5vh);background:#111;box-shadow:var(--cf-card-shadow);opacity:0;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .cf-card::after{content:"";position:absolute;left:0;right:0;bottom:-4rem;z-index:100;height:4rem}
-  .cf-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .cf-card img{position:absolute;inset:0;object-position:50% 20%;width:100%;height:100%;object-fit:cover;display:block}
+  .cf-card{cursor:pointer;font:inherit;color:inherit;text-align:left}
+  .cf-card:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+  .cf-name{opacity:0;transition:opacity .3s;position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.6rem .9rem 1rem;font-family:"Russo One",Saira,sans-serif;font-size:clamp(11px,2.2cqi,18px);letter-spacing:.02em;color:#fff;text-align:center;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0));text-transform:uppercase}
+  .cf-card--on{border-color:var(--laranja)!important}
+  .cf-card--on .cf-name{opacity:1}
+  .cf-info{max-width:560px;margin:8px auto 0;padding:0 22px;text-align:center;min-height:9.5rem}
+  .cf-info-role{font-size:14px;font-weight:600;color:var(--laranja);text-transform:uppercase;letter-spacing:.14em}
+  .cf-info-name{font-family:"Russo One",Saira,sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-top:6px}
+  .cf-info-desc{color:var(--suave);margin-top:10px}
   .cf-controls{position:relative;z-index:30;display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.5rem}
   .cf-dots{display:flex;align-items:center;gap:.5rem}
   .cf-dot{display:block;width:.5rem;height:.5rem;border-radius:9999px;background:var(--cf-dot);transition:all .3s cubic-bezier(.4,0,.2,1)}
@@ -201,9 +210,10 @@
     <div class="wrap">
       <p class="eyebrow surge">O esquadrão</p>
       <h2 class="surge">Conheça quem segura a ponte.</h2>
-      <p class="corpo surge">Cada um com seu estilo, sua arma e seu jeito de lutar.</p>
+      <p class="corpo surge">Cada um com seu estilo, sua arma e seu jeito de lutar. Passe o mouse ou toque num cartão.</p>
     </div>
     <div class="cf-root" id="cf"><div class="cf-section"><div class="cf-frame"><div class="cf-fan"></div></div><div class="cf-controls" hidden></div></div></div>
+    <div class="cf-info" id="cf-info" aria-live="polite"><p class="cf-info-role"></p><h3 class="cf-info-name"></h3><p class="cf-info-desc"></p></div>
   </section>
 
   <!-- Como se joga -->
@@ -286,25 +296,27 @@
 <script>
 {
   const CARDS=[
-    {img:'img/personagens/k9.jpg',alt:'Cão de guarda do esquadrão, com colete tático'},
-    {img:'img/personagens/pesado.jpg',alt:'Soldado barbudo de bandana vermelha com arma pesada'},
-    {img:'img/personagens/engenheira.jpg',alt:'Soldada de óculos de proteção e ferramentas no cinto'},
-    {img:'img/personagens/comandante.jpg',alt:'O Comandante, de braços cruzados, no centro do esquadrão'},
-    {img:'img/personagens/veterano.jpg',alt:'Veterano de boina verde e bigode'},
-    {img:'img/personagens/medico.jpg',alt:'Médico do esquadrão com kits de primeiros socorros'},
-    {img:'img/personagens/atiradora.jpg',alt:'Atiradora de colete tático com óculos na cabeça'}
+    {img:'img/personagens/lara.jpg',name:'Lara',role:'Atiradora',desc:'Fria e precisa. Não desperdiça um tiro e derruba quem chega mais perto da ponte.'},
+    {img:'img/personagens/faisca.jpg',name:'Faísca',role:'Mecânica',desc:'Conserta qualquer coisa: barricada, muro ou arma. Com ela, a defesa nunca cai.'},
+    {img:'img/personagens/moura.jpg',name:'Sargento Moura',role:'Veterano',desc:'Já viu de tudo e não recua. Experiência pura no meio da horda.'},
+    {img:'img/personagens/rocha.jpg',name:'Comandante Rocha',role:'Comandante',desc:'Lidera a tropa na linha de frente. Se ele cair, o esquadrão continua lutando.'},
+    {img:'img/personagens/doc.jpg',name:'Doc',role:'Médico',desc:'Mantém todo mundo de pé. Quando a coisa aperta, é ele quem cura a tropa.'},
+    {img:'img/personagens/marretao.jpg',name:'Marretão',role:'Pesado',desc:'Força bruta. Segura a horda no peito para o resto da tropa atirar.'}
   ];
   const MAX=7,HALF=3;
   const FAN=[{rot:-21,scale:.7756,x:-30,y:7.3,z:1},{rot:-14,scale:.8498,x:-22,y:4,z:2},{rot:-7,scale:.9346,x:-11,y:1.3,z:3},{rot:0,scale:1,x:0,y:0,z:10},{rot:7,scale:.9346,x:11,y:1.3,z:3},{rot:14,scale:.8498,x:22,y:4,z:2},{rot:21,scale:.7756,x:30,y:7.3,z:1}];
   const mult=w=>w<480?.28:w<640?.38:w<768?.5:w<1024?.75:1;
   const ideal=w=>(w<480?22:w<640?26:w<768?28:w<1024?34:38)*16;
   const hMult=(w,h)=>h>=ideal(w)?1:h/ideal(w);
-  const slotCfg=(n,slot)=>{if(n>=MAX)return FAN[slot];const c=n>>1,d=n>1?(slot-c)/c:0,a=Math.abs(d);return{rot:d*21,scale:1-.2244*a*a,x:d*30,y:a*a*7.3,z:10-Math.abs(slot-c)}};
+  const slotCfg=(n,slot)=>{if(n>=MAX)return FAN[slot];const c=(n-1)/2,d=n>1?(slot-c)/c*(n-1)/6:0,a=Math.abs(d);return{rot:d*21,scale:1-.2244*a*a,x:d*30,y:a*a*7.3,z:10-Math.round(Math.abs(slot-c)*2)}};
 
   const root=document.getElementById('cf'),fan=root.querySelector('.cf-fan'),ctr=root.querySelector('.cf-controls');
   const N=CARDS.length,paged=N>MAX,slotCount=paged?MAX:N;
   let center=paged?HALF:N>>1,animating=false,entered=false,dir=null,prev=new Set(),cleanup=null;
-  const els=CARDS.map(c=>{const d=document.createElement('div');d.className='cf-card';const i=document.createElement('img');i.src=c.img;i.alt=c.alt;i.loading='lazy';d.appendChild(i);fan.appendChild(d);return d});
+  const els=CARDS.map((c,k)=>{const d=document.createElement('button');d.type='button';d.className='cf-card';d.setAttribute('aria-label',c.name+', '+c.role);const i=document.createElement('img');i.src=c.img;i.alt=c.name+', '+c.role+' do esquadrão do Deadline Z';i.loading='lazy';const t=document.createElement('span');t.className='cf-name';t.textContent=c.name;d.append(i,t);fan.appendChild(d);d.addEventListener('click',()=>show(k));d.addEventListener('focus',()=>show(k));return d});
+  const info=document.getElementById('cf-info');
+  function show(k){const c=CARDS[k];info.querySelector('.cf-info-role').textContent=c.role;info.querySelector('.cf-info-name').textContent=c.name;info.querySelector('.cf-info-desc').textContent=c.desc;els.forEach((e,j)=>e.classList.toggle('cf-card--on',j===k));if(window.gsap)gsap.fromTo(info,{opacity:0,y:8},{opacity:1,y:0,duration:.35,ease:'power2.out',overwrite:true})}
+  let pinned=N>>1;show(pinned);
   let dots=[];
   if(paged){
     ctr.hidden=false;
@@ -346,8 +358,8 @@
             if(slot===vis.length-1&&h<cs)y-=1*hh;if(slot===0&&h>cs)y-=1*hh}}
         else dl=Math.abs(slot-cs)*.02;
         gsap.to(el,{x:x+'rem',y:y+'rem',rotation:r,scale:sc,duration:.5,delay:dl,ease:'elastic.out(1,.75)',overwrite:'auto'});gsap.set(el,{zIndex:b.z})})};
-    const hs=vis.map(({el,slot})=>{const f=()=>{if(animating)return;if(timer){clearTimeout(timer);timer=null}if(active!==slot){active=slot;hover(slot)}};el.addEventListener('mouseenter',f);return{el,f}});
-    const leave=()=>{if(animating)return;if(timer)clearTimeout(timer);timer=setTimeout(()=>{active=null;hover(null)},50)};
+    const hs=vis.map(({el,slot})=>{const idx=els.indexOf(el);const f=()=>{if(animating)return;if(timer){clearTimeout(timer);timer=null}if(active!==slot){active=slot;hover(slot);show(idx)}};el.addEventListener('click',()=>{pinned=idx});el.addEventListener('mouseenter',f);return{el,f}});
+    const leave=()=>{if(animating)return;if(timer)clearTimeout(timer);timer=setTimeout(()=>{active=null;hover(null);show(pinned)},50)};
     fan.addEventListener('mouseleave',leave);
     let measured=false;const ro=new ResizeObserver(()=>{if(!measured){measured=true;return}if(!animating)hover(active)});ro.observe(root);
     cleanup=()=>{hs.forEach(({el,f})=>el.removeEventListener('mouseenter',f));fan.removeEventListener('mouseleave',leave);ro.disconnect();if(timer)clearTimeout(timer)};
