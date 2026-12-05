@@ -82,8 +82,10 @@
 
   /* Estúdio */
   .estudio{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;text-align:left;max-width:1000px;margin:0 auto}
-  .estudio .foto{border-radius:28px;overflow:hidden}
-  .estudio .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:38% 30%}
+  .estudio .foto{margin:0;border-radius:28px;overflow:hidden;background:#0b0705;position:relative}
+  .estudio .foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;font-size:15px;color:#f5f5f7;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .estudio .foto strong{color:var(--laranja);font-weight:600}
+  .estudio .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
   .estudio .botoes{justify-content:flex-start}
   .valores{list-style:none;max-width:520px;margin:40px auto 0;text-align:left;border-top:1px solid #2a2a2e}
   .valores li{padding:16px 0;border-bottom:1px solid #2a2a2e;display:flex;justify-content:space-between;gap:16px;font-size:17px}
@@ -193,7 +195,10 @@
   <!-- Estúdio -->
   <section class="escuro" id="estudio">
     <div class="estudio">
-      <div class="foto devagar"><img src="img/mascote.jpg" loading="lazy" alt="Mascote da AUAU Studios: um cachorro laranja de óculos escuros, fones e moletom preto"></div>
+      <figure class="foto devagar">
+        <picture><source srcset="img/caramelo.webp" type="image/webp"><img src="img/caramelo.jpg" width="800" height="1200" loading="lazy" alt="Caramelo, o mascote da AUAU Studios: um cachorro caramelo de óculos escuros, fones e moletom preto, fazendo joinha"></picture>
+        <figcaption>Conheça o <strong>Caramelo</strong>, nosso mascote.</figcaption>
+      </figure>
       <div>
         <p class="eyebrow surge">O estúdio</p>
         <h2 class="surge">Pequeno estúdio.<br>Ambição grande.</h2>
