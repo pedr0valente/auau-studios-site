@@ -397,9 +397,9 @@
             if(slot<h){x-=push*mm;r-=3/(dist+1)}else{x+=push*mm;r+=3/(dist+1)}
             if(slot===vis.length-1&&h<cs)y-=1*hh;if(slot===0&&h>cs)y-=1*hh}}
         else dl=Math.abs(slot-cs)*.02;
-        gsap.to(el,{x:x+'rem',y:y+'rem',rotation:r,scale:sc,duration:.5,delay:dl,ease:'elastic.out(1,.75)',overwrite:'auto'});gsap.set(el,{zIndex:b.z})})};
-    const hs=vis.map(({el,slot})=>{const idx=els.indexOf(el);const f=()=>{if(animating)return;if(timer){clearTimeout(timer);timer=null}if(active!==slot){active=slot;hover(slot);show(idx)}};el.addEventListener('click',()=>{pinned=idx});el.addEventListener('mouseenter',f);return{el,f}});
-    const leave=()=>{if(animating)return;if(timer)clearTimeout(timer);timer=setTimeout(()=>{active=null;hover(null);show(pinned)},50)};
+        gsap.to(el,{x:x+'rem',y:y+'rem',rotation:r,scale:sc,duration:.5,delay:dl,ease:'elastic.out(1,.75)',overwrite:'auto'});gsap.set(el,{zIndex:(h!==null&&slot===h)?20:b.z})})};
+    const hs=vis.map(({el,slot})=>{const idx=els.indexOf(el);const f=()=>{if(animating)return;if(timer){clearTimeout(timer);timer=null}pinned=idx;if(active!==slot){active=slot;hover(slot);show(idx)}};el.addEventListener('click',f);el.addEventListener('mouseenter',f);return{el,f}});
+    const leave=()=>{if(animating)return;if(timer)clearTimeout(timer);timer=setTimeout(()=>{const ps=vm.get(pinned);active=ps===undefined?null:ps;hover(active);show(pinned)},50)};
     fan.addEventListener('mouseleave',leave);
     let measured=false;const ro=new ResizeObserver(()=>{if(!measured){measured=true;return}if(!animating)hover(active)});ro.observe(root);
     cleanup=()=>{hs.forEach(({el,f})=>el.removeEventListener('mouseenter',f));fan.removeEventListener('mouseleave',leave);ro.disconnect();if(timer)clearTimeout(timer)};
