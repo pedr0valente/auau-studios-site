@@ -7,7 +7,7 @@
 <meta name="description" content="AUAU Studios é um estúdio independente de jogos mobile de Brasília. Nosso primeiro jogo: Deadline Z — Hold the Bridge.">
 <meta property="og:title" content="AUAU Studios — Estúdio de jogos">
 <meta property="og:description" content="Jogos com identidade forte, divertidos e memoráveis. Conheça o Deadline Z.">
-<meta property="og:image" content="img/mascote.jpg">
+<meta property="og:image" content="https://www.auaustudios.com/img/og.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -69,8 +69,8 @@
   .dz-titulo{font-size:clamp(64px,10vw,140px);font-weight:700;letter-spacing:-.05em;line-height:.95}
   .dz-titulo span{color:var(--laranja)}
   .dz-logo{width:min(620px,92vw);margin:8px auto 0}
-  .pista{max-width:900px;margin:64px auto 0;border-radius:28px;overflow:hidden;background:#0b0b0d}
-  .pista svg{width:100%;height:auto;display:block}
+  .pista{max-width:1100px;margin:64px auto 0;border-radius:28px;overflow:hidden;background:#0b0b0d}
+  .pista img{width:100%;height:auto;display:block;aspect-ratio:1672/941;object-fit:cover}
   .selo{display:inline-block;margin-top:26px;font-size:12px;color:var(--suave-escuro);letter-spacing:.08em;text-transform:uppercase}
 
   /* Cartões */
@@ -112,6 +112,7 @@
     .nav-in ul{gap:18px}
     .hero-foto{border-radius:20px 20px 0 0;margin-top:52px}
     .pista,.estudio .foto{border-radius:20px}
+    .pista img{aspect-ratio:4/3;object-position:50% 50%}
   }
 </style>
 </head>
@@ -158,48 +159,12 @@
         <span class="btn btn-cheio" style="cursor:default">Em breve no Google Play</span>
       </div>
 
-      <div class="pista devagar" aria-hidden="true">
-        <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-          <rect width="900" height="520" fill="#0b0b0d"/>
-          <!-- horizonte -->
-          <rect x="0" y="150" width="900" height="2" fill="#1e1e24"/>
-          <!-- ponte em perspectiva -->
-          <polygon points="370,150 530,150 860,520 40,520" fill="#1e1e24"/>
-          <polygon points="370,150 380,150 120,520 40,520" fill="#2a2a32"/>
-          <polygon points="520,150 530,150 860,520 780,520" fill="#2a2a32"/>
-          <!-- faixa central -->
-          <g fill="#ff6a00" opacity=".9">
-            <polygon points="448,165 452,165 453,185 447,185"/>
-            <polygon points="446,215 454,215 456,250 444,250"/>
-            <polygon points="443,290 457,290 460,345 440,345"/>
-            
-          </g>
-          <!-- portões -->
-          <g font-family="Saira,Arial,sans-serif" font-weight="700" text-anchor="middle">
-            <rect x="330" y="228" width="88" height="40" rx="8" fill="none" stroke="#ff6a00" stroke-width="3"/>
-            <text x="374" y="256" font-size="22" fill="#ff6a00">+10</text>
-            <rect x="482" y="228" width="88" height="40" rx="8" fill="none" stroke="#86868b" stroke-width="3"/>
-            <text x="526" y="256" font-size="22" fill="#86868b">−5</text>
-          </g>
-          <!-- horda -->
-          <g fill="#3a3a44">
-            <circle cx="420" cy="178" r="6"/><circle cx="440" cy="172" r="5"/><circle cx="462" cy="180" r="6"/>
-            <circle cx="480" cy="174" r="5"/><circle cx="405" cy="186" r="5"/><circle cx="497" cy="186" r="6"/>
-            <circle cx="452" cy="192" r="5"/>
-          </g>
-          <!-- tropa -->
-          <g fill="#f5f5f7">
-            <circle cx="450" cy="440" r="13"/>
-            <circle cx="412" cy="462" r="11"/><circle cx="488" cy="462" r="11"/>
-            <circle cx="380" cy="484" r="10"/><circle cx="450" cy="480" r="10"/><circle cx="520" cy="484" r="10"/>
-          </g>
-          <circle cx="450" cy="440" r="20" fill="none" stroke="#ff6a00" stroke-width="2.5"/>
-          <!-- tiros -->
-          <g stroke="#ff6a00" stroke-width="3" stroke-linecap="round" opacity=".8">
-            <line x1="450" y1="410" x2="450" y2="380"/><line x1="412" y1="436" x2="408" y2="410"/><line x1="488" y1="436" x2="492" y2="410"/>
-          </g>
-        </svg>
-      </div>
+      <figure class="pista devagar">
+        <picture>
+          <source srcset="img/deadline-z-squad.webp" type="image/webp">
+          <img src="img/deadline-z-squad.jpg" width="1672" height="941" loading="lazy" alt="Esquadrão do Deadline Z posando em frente à horda de zumbis e aos chefões, com Brasília ao pôr do sol">
+        </picture>
+      </figure>
     </div>
   </section>
 
