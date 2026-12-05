@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
 <style>
   :root{
     --branco:#ffffff; --nevoa:#f5f5f7; --preto:#000000;
@@ -56,6 +56,8 @@
   .btn-cheio{background:var(--laranja);color:#fff}
   .btn-contorno{color:var(--laranja);background:transparent}
 
+  .estudio-tag{font-family:"Russo One",Inter,sans-serif;font-size:clamp(13px,1.5vw,17px);text-transform:uppercase;letter-spacing:.32em;color:var(--texto);display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:6px}
+  .estudio-tag::before,.estudio-tag::after{content:"";width:28px;height:3px;background:var(--laranja);flex:none}
   /* Hero */
   .hero{padding-top:110px;padding-bottom:0}
   .hero .logo{width:min(640px,86vw);margin:28px auto 0}
@@ -66,6 +68,7 @@
   /* Deadline Z */
   .dz-titulo{font-size:clamp(64px,10vw,140px);font-weight:700;letter-spacing:-.05em;line-height:.95}
   .dz-titulo span{color:var(--laranja)}
+  .dz-logo{width:min(620px,92vw);margin:8px auto 0}
   .pista{max-width:900px;margin:64px auto 0;border-radius:28px;overflow:hidden;background:#0b0b0d}
   .pista svg{width:100%;height:auto;display:block}
   .selo{display:inline-block;margin-top:26px;font-size:12px;color:var(--suave-escuro);letter-spacing:.08em;text-transform:uppercase}
@@ -130,7 +133,7 @@
   <!-- Hero -->
   <section class="branco hero">
     <div class="wrap">
-      <p class="eyebrow surge">Game Development Studio</p>
+      <p class="estudio-tag surge">Game Development Studio</p>
       <h1 class="sr-only" style="position:absolute;left:-9999px">AUAU Studios</h1>
       <img class="logo surge" src="img/logo-light.png" alt="AUAU Studios">
       <p class="sub tagline surge">Jogos com identidade forte.<br>Divertidos. Memoráveis.</p>
@@ -148,7 +151,7 @@
   <section class="escuro" id="deadline-z">
     <div class="wrap">
       <p class="eyebrow surge">Nosso primeiro jogo</p>
-      <p class="dz-titulo surge">Deadline <span>Z</span></p>
+      <h2 class="surge" style="margin:0"><img class="dz-logo" src="img/deadline-z-logo.png" alt="Deadline Z"></h2>
       <p class="sub surge">Hold the Bridge.</p>
       <p class="corpo surge">A horda está chegando. Sua tropa é a última linha de defesa. Atire, escolha o caminho certo e segure a ponte.</p>
       <div class="botoes surge">
